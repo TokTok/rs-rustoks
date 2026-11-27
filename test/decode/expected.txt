@@ -1,0 +1,38 @@
+warning: peer text is decoded in more than one place
+  --> rs-rustoks/test/decode/lib.rs:25:5
+   |
+25 |     String::from_utf8(friend.name()).ok()
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: it comes from here
+  --> rs-rustoks/test/decode/lib.rs:25:23
+   |
+25 |     String::from_utf8(friend.name()).ok()
+   |                       ^^^^^^^^^^^^^
+note: most of it is decoded here
+  --> rs-rustoks/test/decode/lib.rs:4:5
+   |
+ 4 |     String::from_utf8_lossy(bytes).into_owned()
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: `#[warn(tokstyle::scattered_decode)]` on by default
+   = note: the `tokstyle::scattered_decode` lint ignores `-D warnings`
+
+warning: peer text is decoded in more than one place
+  --> rs-rustoks/test/decode/lib.rs:34:5
+   |
+34 |     other(&name).split(' ').next().unwrap_or_default().to_owned()
+   |     ^^^^^^^^^^^^
+   |
+note: it comes from here
+  --> rs-rustoks/test/decode/lib.rs:33:16
+   |
+33 |     let name = friend.name();
+   |                ^^^^^^^^^^^^^
+note: most of it is decoded here
+  --> rs-rustoks/test/decode/lib.rs:4:5
+   |
+ 4 |     String::from_utf8_lossy(bytes).into_owned()
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: 2 warnings emitted
+

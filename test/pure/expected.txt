@@ -1,0 +1,43 @@
+warning: `std::time::Instant::now` reads the clock; reached from pure `update`
+  --> rs-rustoks/test/pure/lib.rs:61:38
+   |
+61 |     let stamp = names.iter().map(|_| Instant::now()).count();
+   |                                      ^^^^^^^^^^^^
+   |
+note: marked pure here
+  --> rs-rustoks/test/pure/lib.rs:57:1
+   |
+57 | pub fn update(clock: &dyn Clock, line: &str) -> Vec<Cmd> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: through `update`
+   = note: `#[warn(tokstyle::impure)]` on by default
+   = note: the `tokstyle::impure` lint ignores `-D warnings`
+
+warning: `std::time::Instant::now` reads the clock; reached from pure `run`
+  --> rs-rustoks/test/pure/lib.rs:42:5
+   |
+42 |     Instant::now().elapsed().as_secs()
+   |     ^^^^^^^^^^^^
+   |
+note: marked pure here
+  --> rs-rustoks/test/pure/lib.rs:49:1
+   |
+49 | pub fn run(name: &str) -> u64 {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: through `run` -> `stamp`
+
+warning: `std::fs::read_dir` uses the file system; reached from pure `update`
+  --> rs-rustoks/test/pure/lib.rs:20:5
+   |
+20 |     std::fs::read_dir(dir)
+   |     ^^^^^^^^^^^^^^^^^
+   |
+note: marked pure here
+  --> rs-rustoks/test/pure/lib.rs:57:1
+   |
+57 | pub fn update(clock: &dyn Clock, line: &str) -> Vec<Cmd> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: through `update` -> `complete` -> `file_names`
+
+warning: 3 warnings emitted
+

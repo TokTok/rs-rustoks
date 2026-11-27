@@ -1,0 +1,89 @@
+warning: nothing limits how far `state.store` grows; reached from `serve`
+  --> rs-rustoks/test/cross/lib.rs:19:5
+   |
+19 |     state.store.add(buf[0]);
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+note: peer data comes in here
+  --> rs-rustoks/test/cross/lib.rs:16:1
+   |
+16 | pub fn serve(socket: &UdpSocket, state: &mut State) -> std::io::Result<()> {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   = note: through `serve`
+   = note: `#[warn(tokstyle::unbounded_growth)]` on by default
+   = note: the `tokstyle::unbounded_growth` lint ignores `-D warnings`
+
+warning: a `Number` is made up; only toxcore makes them
+  --> rs-rustoks/test/cross/lib.rs:32:16
+   |
+32 |     let made = Number(1);
+   |                ^^^^^^
+   |
+   = note: `#[warn(tokstyle::raw_id)]` on by default
+   = note: the `tokstyle::raw_id` lint ignores `-D warnings`
+
+warning: `Number` is used as a number
+  --> rs-rustoks/test/cross/lib.rs:33:15
+   |
+33 |     let raw = given.0 + made.0;
+   |               ^^^^^^^
+
+warning: `Number` is used as a number
+  --> rs-rustoks/test/cross/lib.rs:33:25
+   |
+33 |     let raw = given.0 + made.0;
+   |                         ^^^^^^
+
+warning: a `Number` is made up; only toxcore makes them
+  --> rs-rustoks/test/cross/lib.rs:36:33
+   |
+36 |     numbers.iter().copied().map(Number).collect()
+   |                                 ^^^^^^
+
+warning: `Number` is used as a number
+  --> rs-rustoks/test/cross/lib.rs:34:9
+   |
+34 |     let Number(inner) = given;
+   |         ^^^^^^^^^^^^^
+
+warning: peers can make this panic (an index out of bounds in `cross_dep::at`, at rs-rustoks/test/cross/dep.rs:46)
+  --> rs-rustoks/test/cross/lib.rs:21:20
+   |
+21 |     println!("{}", at(&buf, 0));
+   |                    ^^^^^^^^^^^
+   |
+   = note: peer data comes in at `serve`
+   = note: `#[warn(tokstyle::peer_panic)]` on by default
+   = note: the `tokstyle::peer_panic` lint ignores `-D warnings`
+
+warning: `cross_dep::uptime` reads the clock through `std::time::Instant::now`; reached from pure `update`
+ --> rs-rustoks/test/cross/lib.rs:7:9
+  |
+7 |     x + uptime()
+  |         ^^^^^^
+  |
+note: marked pure here
+ --> rs-rustoks/test/cross/lib.rs:6:1
+  |
+6 | pub fn update(x: u64) -> u64 {
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  = note: through `update`
+  = note: `#[warn(tokstyle::impure)]` on by default
+  = note: the `tokstyle::impure` lint ignores `-D warnings`
+
+warning: `key.0` is read from a secret and formatted
+  --> rs-rustoks/test/cross/lib.rs:26:11
+   |
+26 |     show(&key.0);
+   |           ^^^^^
+   |
+note: `cross_dep::show` formats it
+  --> rs-rustoks/test/cross/lib.rs:26:5
+   |
+26 |     show(&key.0);
+   |     ^^^^^^^^^^^^
+   = note: `#[warn(tokstyle::shown_secret)]` on by default
+   = note: the `tokstyle::shown_secret` lint ignores `-D warnings`
+
+warning: 9 warnings emitted
+

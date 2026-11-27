@@ -1,0 +1,127 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rustfmt_test")
+load(":defs.bzl", "rs_rustoks_test")
+
+exports_files(["test/diff.sh"])
+
+rust_binary(
+    name = "rs-rustoks",
+    srcs = glob(["src/*.rs"]),
+    crate_root = "src/main.rs",
+    edition = "2024",
+    # The compiler's own crates are unstable.
+    rustc_env = {"RUSTC_BOOTSTRAP": "1"},
+    visibility = ["//visibility:public"],
+    deps = [
+        "@nixpkgs_libllvm//:libllvm",
+        "@nixpkgs_librustc_driver//:librustc_driver",
+    ],
+)
+
+rust_library(
+    name = "cross_dep",
+    testonly = True,
+    srcs = ["test/cross/dep.rs"],
+    crate_root = "test/cross/dep.rs",
+    edition = "2024",
+)
+
+rust_library(
+    name = "cross",
+    testonly = True,
+    srcs = ["test/cross/lib.rs"],
+    crate_root = "test/cross/lib.rs",
+    edition = "2024",
+    deps = [":cross_dep"],
+)
+
+rs_rustoks_test(
+    name = "cross_test",
+    expected = "test/cross/expected.txt",
+    target = ":cross",
+)
+
+# Stands in for toxcore, as the checks look for a crate by that name.
+rust_library(
+    name = "decode_toxcore",
+    testonly = True,
+    srcs = ["test/decode/toxcore.rs"],
+    crate_name = "toxcore",
+    crate_root = "test/decode/toxcore.rs",
+    edition = "2024",
+)
+
+rust_library(
+    name = "decode",
+    testonly = True,
+    srcs = ["test/decode/lib.rs"],
+    crate_root = "test/decode/lib.rs",
+    edition = "2024",
+    deps = [":decode_toxcore"],
+)
+
+rs_rustoks_test(
+    name = "decode_test",
+    expected = "test/decode/expected.txt",
+    target = ":decode",
+)
+
+rust_library(
+    name = "growth",
+    testonly = True,
+    srcs = ["test/growth/lib.rs"],
+    crate_root = "test/growth/lib.rs",
+    edition = "2024",
+)
+
+rs_rustoks_test(
+    name = "growth_test",
+    expected = "test/growth/expected.txt",
+    target = ":growth",
+)
+
+rust_library(
+    name = "panics",
+    testonly = True,
+    srcs = ["test/panics/lib.rs"],
+    crate_root = "test/panics/lib.rs",
+    edition = "2024",
+)
+
+rs_rustoks_test(
+    name = "panics_test",
+    expected = "test/panics/expected.txt",
+    target = ":panics",
+)
+
+rust_library(
+    name = "pure",
+    testonly = True,
+    srcs = ["test/pure/lib.rs"],
+    crate_root = "test/pure/lib.rs",
+    edition = "2024",
+)
+
+rs_rustoks_test(
+    name = "pure_test",
+    expected = "test/pure/expected.txt",
+    target = ":pure",
+)
+
+rust_library(
+    name = "secrets",
+    testonly = True,
+    srcs = ["test/secrets/lib.rs"],
+    crate_root = "test/secrets/lib.rs",
+    edition = "2024",
+)
+
+rs_rustoks_test(
+    name = "secrets_test",
+    expected = "test/secrets/expected.txt",
+    target = ":secrets",
+)
+
+rustfmt_test(
+    name = "rustfmt",
+    targets = [":rs-rustoks"],
+)

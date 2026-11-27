@@ -1,0 +1,52 @@
+warning: peers can make this panic (an index out of bounds)
+  --> rs-rustoks/test/panics/lib.rs:16:17
+   |
+16 |     let first = buf[usize::from(buf[0])];
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: peer data comes in at `serve`
+   = note: `#[warn(tokstyle::peer_panic)]` on by default
+   = note: the `tokstyle::peer_panic` lint ignores `-D warnings`
+
+warning: peers can make this panic (indexing)
+  --> rs-rustoks/test/panics/lib.rs:17:20
+   |
+17 |     let part = &buf[1..n];
+   |                    ^^^^^^
+   |
+   = note: peer data comes in at `serve`
+
+warning: peers can make this panic (indexing)
+  --> rs-rustoks/test/panics/lib.rs:18:21
+   |
+18 |     let count = seen[&first];
+   |                     ^^^^^^^^
+   |
+   = note: peer data comes in at `serve`
+
+warning: peers can make this panic (an overflowing `+`)
+  --> rs-rustoks/test/panics/lib.rs:19:17
+   |
+19 |     let total = count + u32::from(buf[3]);
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: peer data comes in at `serve`
+
+warning: peers can make this panic (a division by zero)
+  --> rs-rustoks/test/panics/lib.rs:20:17
+   |
+20 |     let share = total / u32::from(buf[1]);
+   |                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: peer data comes in at `serve`
+
+warning: peers can make this panic (`remove`)
+  --> rs-rustoks/test/panics/lib.rs:21:5
+   |
+21 |     names.remove(usize::from(buf[2]));
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: peer data comes in at `serve`
+
+warning: 6 warnings emitted
+
